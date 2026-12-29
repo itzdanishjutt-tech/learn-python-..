@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammad Hasnain Raza | BSAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4dc;--ink:#171717;--a:#ff5a36;--b:#00a896;--c:#ffd23f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg) radial-gradient(#17171722 1.5px,transparent 1.5px);background-size:22px 22px;color:var(--ink);font:17px/1.6 'Space Grotesk',Arial,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:12px}
+nav a{color:var(--c);text-decoration:none;font-weight:700}
+section{max-width:980px;margin:auto;padding:64px 20px}
+h1{font:clamp(1.6rem,6vw,3.2rem)/1.5 'Press Start 2P',monospace;text-shadow:4px 4px var(--c)}
+h2{font:1.2rem 'Press Start 2P',monospace;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:22px;transition:.2s}
+.box:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:12px 12px 0 var(--a)}
+button{font:700 1rem 'Space Grotesk',Arial;border:3px solid var(--ink);background:var(--c);color:var(--ink);padding:9px 16px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+button:active{transform:translate(4px,4px);box-shadow:none}
+.chip{display:inline-block;border:2px solid var(--ink);background:var(--b);color:#fff;padding:4px 14px;margin:5px;border-radius:30px;animation:bob 2.5s ease-in-out infinite alternate}
+.chip:nth-child(even){background:var(--a);animation-delay:1s}
+@keyframes bob{to{translate:0 -7px}}
+canvas{display:block;width:100%;max-width:300px;margin:12px auto;background:var(--ink);touch-action:none}
+.cells{display:grid;gap:6px;max-width:280px;margin:12px auto}
+.cells button{aspect-ratio:1;padding:0;font-size:1.6rem;background:#fff}
+.pad{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Power-ups</a><a href="#games">Arcade</a><a href="#cv">CV</a></nav>
+<section id="home">
+  <p>PLAYER 1</p>
+  <h1>Muhammad Hasnain Raza</h1>
+  <p style="margin:20px 0">BS Artificial Intelligence, 1st semester. Learning to build smart, useful and fun things.</p>
+  <button onclick="location.hash='projects'">View projects ▶</button>
+</section>
+<section id="projects"><h2>Projects</h2><div class="grid">
+  <article class="box"><h3>Library Management System</h3><p>A program to add, search, issue and return books.</p><p><b>Python, SQLite</b></p></article>
+  <article class="box"><h3>Student Result System</h3><p>Stores marks, calculates grades and shows a result card.</p><p><b>Python, file handling</b></p></article>
+  <article class="box"><h3>AI Chatbot</h3><p>Answers common study questions in simple words.</p><p><b>Python, LLM API</b></p></article>
+  <article class="box"><h3>Password Strength Checker</h3><p>Rates password strength and suggests how to improve it, without saving it.</p><p><b>JavaScript</b></p></article>
+</div></section>
+<section id="skills"><h2>Power-ups</h2>
+  <span class="chip">Python basics</span><span class="chip">Problem solving</span><span class="chip">Machine learning basics</span><span class="chip">HTML and CSS</span><span class="chip">JavaScript basics</span><span class="chip">Teamwork</span>
+</section>
+<section id="games"><h2>Arcade</h2><div class="grid">
+  <div class="box"><h3>Snake</h3><p id="ss">Press Start</p><canvas id="sn" width="300" height="300" aria-label="Snake game"></canvas>
+    <div class="pad"><button data-d="-1,0" aria-label="Left">←</button><button data-d="0,-1" aria-label="Up">↑</button><button data-d="0,1" aria-label="Down">↓</button><button data-d="1,0" aria-label="Right">→</button></div><button id="sgo">Start</button></div>
+  <div class="box"><h3>Tic Tac Toe</h3><p id="ts"></p><div class="cells" id="tt" style="grid-template-columns:repeat(3,1fr)"></div><button id="tgo">New game</button></div>
+  <div class="box"><h3>Memory Match</h3><p id="ms"></p><div class="cells" id="mm" style="grid-template-columns:repeat(4,1fr)"></div><button id="mgo">Shuffle</button></div>
+</div></section>
+<section id="cv"><h2>CV</h2><div class="box">
+  <h3>Muhammad Hasnain Raza</h3>
+  <p><b>Education:</b> BS Artificial Intelligence, 1st semester</p>
+  <p><b>Skills:</b> Python basics, problem solving, HTML, CSS, JavaScript basics</p>
+  <p><b>Interests:</b> Machine learning, chatbots, game development</p>
+  <p><b>Languages:</b> Urdu, English</p>
+</div></section>
+<script>
+const $=i=>document.getElementById(i);
+// Snake
+const g=$('sn').getContext('2d');let s,dir,next,food,timer;
+const place=()=>{do food=[Math.random()*15|0,Math.random()*15|0];while(s.some(p=>p+''===food+''))};
+function draw(){g.clearRect(0,0,300,300);g.fillStyle='#ff5a36';g.fillRect(food[0]*20,food[1]*20,18,18);g.fillStyle='#ffd23f';s.forEach(p=>g.fillRect(p[0]*20,p[1]*20,18,18))}
+function tick(){dir=next;const h=[s[0][0]+dir[0],s[0][1]+dir[1]],eat=h+''===food+'';if(!eat)s.pop();if(h[0]<0||h[1]<0||h[0]>14||h[1]>14||s.some(p=>p+''===h+'')){clearInterval(timer);$('ss').textContent+=' · Game over';return}s.unshift(h);if(eat){place();$('ss').textContent='Score: '+(s.length-3)}draw()}
+function reset(){clearInterval(timer);s=[[7,7],[6,7],[5,7]];dir=next=[1,0];place();draw()}
+const turn=(x,y)=>{if(dir&&x!==-dir[0]&&y!==-dir[1])next=[x,y]};
+$('sgo').onclick=e=>{reset();$('ss').textContent='Score: 0';timer=setInterval(tick,160);e.target.blur()};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>turn(...b.dataset.d.split(',').map(Number)));
+addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0]}[e.key];if(d){const r=$('sn').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){e.preventDefault();turn(...d)}}});
+reset();
+// Tic tac toe: you are X
+let b,over,wait;
+const L=['012','345','678','036','147','258','048','246'];
+const won=m=>L.some(l=>[...l].every(i=>b[i]===m));
+function show(){[...$('tt').children].forEach((c,i)=>c.textContent=b[i]||'')}
+function end(){const t=won('X')?'You win!':won('O')?'Computer wins':b.every(Boolean)?'Draw':'';if(t){over=true;$('ts').textContent=t}return t}
+function newT(){clearTimeout(wait);b=Array(9).fill('');over=false;$('ts').textContent='Your turn (X)';show()}
+for(let i=0;i<9;i++){const c=document.createElement('button');c.setAttribute('aria-label','Square '+(i+1));c.onclick=()=>{if(over||b[i]||b.filter(Boolean).length%2)return;b[i]='X';show();if(end())return;wait=setTimeout(()=>{const free=[...b.keys()].filter(j=>!b[j]);const find=m=>free.find(j=>{b[j]=m;const w=won(m);b[j]='';return w});let j=find('O')??find('X')??(b[4]?free[Math.random()*free.length|0]:4);b[j]='O';show();end()},350)};$('tt').append(c)}
+$('tgo').onclick=newT;newT();
+// Memory
+let open,pairs,moves,hide;
+function newM(){clearTimeout(hide);open=[];pairs=0;moves=0;$('ms').textContent='Find all pairs';$('mm').innerHTML='';
+  const d=[...'🤖🧠🚀🎮⚡🌙🍀🎯'];const cards=[...d,...d];for(let i=15;i>0;i--){const j=Math.random()*(i+1)|0;[cards[i],cards[j]]=[cards[j],cards[i]]}
+  cards.forEach(v=>{const c=document.createElement('button');c.textContent='?';c.onclick=()=>{if(open.length===2||c.textContent!=='?')return;c.textContent=v;open.push(c);if(open.length<2)return;moves++;$('ms').textContent='Moves: '+moves;if(open[0].textContent===v){open=[];if(++pairs===8)$('ms').textContent='You won in '+moves+' moves!'}else hide=setTimeout(()=>{open.forEach(x=>x.textContent='?');open=[]},700)};$('mm').append(c)})}
+$('mgo').onclick=newM;newM();
+</script>
+</body>
+</html>
